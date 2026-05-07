@@ -1,0 +1,246 @@
+import React, { useState, useEffect } from "react";
+import api from "../axios";
+
+const ApplyButton = ({ jobId, onApplied }) => {
+  const [showForm, setShowForm] = useState(false);
+
+  const user = JSON.parse(localStorage.getItem("user")) || {};
+
+  const [formData, setFormData] = useState({
+    name: user?.name || "",
+    email: user?.email || "",
+  });
+
+  const [resumeFile, setResumeFile] = useState(null);
+  const [resumeUrl, setResumeUrl] = useState("");
+
+  const token = localStorage.getItem("token");
+
+  // ---------------- HANDLE INPUT ----------------
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // ---------------- UPLOAD RESUME ----------------
+
+const uploadResume = async (file) => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const token = localStorage.getItem("token");
+
+  try {
+    const res = await api.post("/upload", formData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    console.log("UPLOAD:", res.data);
+
+    if (res.data.url) {
+      setResumeUrl(res.data.url);
+    } else {
+      alert("Upload failed ❌");
+    }
+  } catch (err) {
+    console.log(err);
+    alert(err.response?.data?.message || "Upload error ❌");
+  }
+};
+
+  useEffect(() => {
+    if (resumeFile) uploadResume(resumeFile);
+  }, [resumeFile]);
+
+  // ---------------- SUBMIT ----------------
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!resumeUrl) return alert("Upload resume first");
+
+    try {
+      await api.post(
+        `/applyjob/${jobId}`,
+        {
+          ...formData,
+          resume: resumeUrl,
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+
+      alert("Application submitted ✅");
+      setShowForm(false);
+      if (onApplied) onApplied();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed ❌");
+    }
+  };
+
+  // ---------------- PREVENT SCROLL ----------------
+  useEffect(() => {
+    document.body.style.overflow = showForm ? "hidden" : "auto";
+  }, [showForm]);
+
+  return (
+    <>
+      {/* APPLY BUTTON */}
+      {!showForm && (
+        <button
+          className="btn w-100"
+          style={{
+            background: "linear-gradient(135deg, #28a745, #20c997)",
+            border: "none",
+            color: "#fff",
+            fontWeight: "600",
+            borderRadius: "8px",
+            padding: "8px",
+          }}
+          onClick={() => setShowForm(true)}
+        >
+          🚀 Apply Now
+        </button>
+      )}
+
+      {/* MODAL */}
+      {showForm && (
+<div
+  style={{
+    position: "fixed",
+    inset: 0,
+    backgroundColor: "rgba(0,0,0,0.6)",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    zIndex: 999999,
+    padding: "20px 10px",
+    overflowY: "auto",
+  }}
+>
+<div
+  className="card shadow-lg"
+  style={{
+    width: "100%",
+    maxWidth: "340px",   // 🔥 fix width
+    borderRadius: "15px",
+    padding: "20px 15px", // 🔥 controlled padding
+    boxSizing: "border-box", // 🔥 IMPORTANT
+  }}
+>
+            <h4
+              className="text-center fw-bold text-primary mb-3"
+              style={{ fontSize: "18px" }}
+            >
+              Apply for Job 🚀
+            </h4>
+
+            <form onSubmit={handleSubmit}>
+              <div className="mb-3">
+                <label className="form-label">Full Name</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={formData.name}
+                  readOnly
+                  style={{ borderRadius: "8px" ,    fontSize: "14px",
+    padding: "8px",
+    width: "100%",
+    boxSizing: "border-box", // 🔥 ADD THIS
+}}
+                />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label">Email</label>
+                <input
+                  type="email"
+                  className="form-control"
+                  value={formData.email}
+                  readOnly
+                  style={{ borderRadius: "8px" }}
+                />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label">Upload Resume (PDF)</label>
+                <input
+                  type="file"
+                  className="form-control"
+                  accept="application/pdf"
+                  onChange={(e) => setResumeFile(e.target.files[0])}
+                  style={{ borderRadius: "8px",    fontSize: "13px",
+    padding: "6px",
+    width: "100%",
+ }}
+                  required
+                />
+{resumeUrl && (
+  <>
+    <p className="text-success small mt-1">
+      Resume uploaded ✅
+    </p>
+
+    {/* 🔥 PREVIEW START */}
+    <div className="mt-3">
+      <p className="fw-bold" style={{ fontSize: "14px" }}>
+        Resume Preview 👇
+      </p>
+
+      <iframe
+        src={`https://docs.google.com/gview?url=${resumeUrl}&embedded=true`}
+        width="100%"
+        height="250px"
+        title="Resume Preview"
+        style={{ borderRadius: "8px" }}
+      ></iframe>
+
+      <a
+        href={resumeUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="d-block mt-2 text-primary"
+        style={{ fontSize: "13px" }}
+      >
+        Open Full Resume
+      </a>
+    </div>
+    {/* 🔥 PREVIEW END */}
+  </>
+)}
+              </div>
+
+              <div className="d-grid gap-2 mt-3">
+                <button
+                  type="submit"
+                  className="btn"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, #007bff, #6610f2)",
+                    color: "#fff",
+                    borderRadius: "8px",
+                  }}
+                >
+                  Submit
+                </button>
+
+                <button
+                  type="button"
+                  className="btn btn-light"
+                  onClick={() => setShowForm(false)}
+                  style={{ borderRadius: "8px" }}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default ApplyButton;
