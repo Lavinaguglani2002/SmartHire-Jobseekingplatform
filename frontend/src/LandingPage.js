@@ -15,41 +15,118 @@ const LandingPage = () => {
     <div
       className="container-fluid vh-100 d-flex justify-content-center align-items-center"
       style={{
-        background: "linear-gradient(135deg, #6366f1, #3b82f6, #06b6d4)",
+        backgroundColor: "#0b0f19", // Solid deep midnight background
+        position: "relative",
+        overflow: "hidden",
       }}
     >
-      <div
-        className="card shadow-lg border-0 p-5 text-center"
+      {/* --- ATTRACTIVE BACKGROUND GLOWS --- */}
+      <div 
         style={{
-          width: "360px",
-          borderRadius: "18px",
-          backgroundColor: "rgba(255,255,255,0.95)",
+          position: "absolute", width: "500px", height: "500px", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%)",
+          top: "-10%", left: "-5%", pointerEvents: "none"
+        }} 
+      />
+      <div 
+        style={{
+          position: "absolute", width: "550px", height: "550px", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(0,0,0,0) 70%)",
+          bottom: "-15%", right: "-5%", pointerEvents: "none"
+        }} 
+      />
+
+      {/* --- FIXED SOLID DARK CARD --- */}
+      <div
+        className="card p-5 text-center"
+        style={{
+          width: "420px",
+          borderRadius: "28px",
+          backgroundColor: "#111827", // Explicit dark background (Fixes the white invisibility issue)
+          border: "1px solid rgba(255, 255, 255, 0.08)",
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
+          zIndex: 1
         }}
       >
-        <h2 className="fw-bold text-primary mb-3">Welcome 👋</h2>
+        {/* Icon Badge */}
+        <div 
+          className="mx-auto mb-4 d-flex align-items-center justify-content-center"
+          style={{
+            width: "68px", height: "68px", borderRadius: "22px",
+            background: "linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.15))",
+            border: "1px solid rgba(99, 102, 241, 0.3)",
+          }}
+        >
+          <span style={{ fontSize: "30px" }}>👋</span>
+        </div>
 
-        <p className="text-muted mb-4">
-          Select your role to continue
+        {/* Heading - Crisp and Visible */}
+        <h2 
+          className="fw-extrabold mb-2" 
+          style={{ 
+            color: "#ffffff", 
+            letterSpacing: "-0.5px", 
+            fontSize: "30px",
+          }}
+        >
+          Welcome
+        </h2>
+
+        <p className="mb-4" style={{ color: "#94a3b8", fontSize: "15px" }}>
+          Select your role to explore the platform
         </p>
 
-        <div className="d-grid gap-3">
+        {/* --- BUTTONS SECTION --- */}
+        <div className="d-grid gap-3 mt-2">
+          {/* Job Seeker Button */}
           <Link
             to="/signup"
-            className="btn btn-success btn-lg fw-bold"
-            style={{ transition: "0.3s" }}
-            onMouseOver={(e) => e.currentTarget.classList.add("shadow-lg")}
-            onMouseOut={(e) => e.currentTarget.classList.remove("shadow-lg")}
+            className="btn py-3 fw-bold text-white d-flex align-items-center justify-content-center gap-2"
+            style={{
+              background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)",
+              borderRadius: "14px",
+              border: "none",
+              fontSize: "16px",
+              transition: "all 0.2s ease-in-out",
+              boxShadow: "0 4px 15px rgba(99, 102, 241, 0.3)",
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.transform = "translateY(-2px)";
+              e.currentTarget.style.boxShadow = "0 8px 25px rgba(99, 102, 241, 0.5)";
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = "0 4px 15px rgba(99, 102, 241, 0.3)";
+            }}
           >
-            Job Seeker
+            Job Seeker <span>→</span>
           </Link>
 
+          {/* Employer Button - Perfectly Contrastive Now */}
           <Link
             to="/employer-signup"
-            className="btn btn-primary btn-lg fw-bold"
-            style={{ transition: "0.3s" }}
-            onMouseOver={(e) => e.currentTarget.classList.add("shadow-lg")}
-            onMouseOut={(e) => e.currentTarget.classList.remove("shadow-lg")}
-          >
+            className="btn py-3 fw-bold"
+style={{
+  background: "rgba(255, 255, 255, 0.08)",
+  color: "#2563eb", // dark blue text
+  borderRadius: "14px",
+  border: "1px solid rgba(255, 255, 255, 0.18)",
+  fontSize: "16px",
+  transition: "all 0.2s ease-in-out",
+  backdropFilter: "blur(8px)",
+}}
+onMouseOver={(e) => {
+  e.currentTarget.style.background = "rgba(255, 255, 255, 0.15)";
+  e.currentTarget.style.borderColor = "#6366f1";
+  e.currentTarget.style.boxShadow = "0 8px 20px rgba(99,102,241,0.35)";
+  e.currentTarget.style.transform = "translateY(-2px)";
+}}
+onMouseOut={(e) => {
+  e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)";
+  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
+  e.currentTarget.style.boxShadow = "none";
+  e.currentTarget.style.transform = "translateY(0)";
+}}          >
             Employer
           </Link>
         </div>

@@ -6,14 +6,26 @@ function ScheduleInterviewModal({ show, onClose, applicationId, fetchApplication
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [mode, setMode] = useState("online");
-  const navigate = useNavigate();
   const [location, setLocation] = useState("");
-
-  const token = localStorage.getItem("token");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("Session expired. Please log in again. ❌");
+      navigate("/login");
+      return;
+    }
+
     try {
+      setIsSubmitting(true);
+      
+      // Agar mode online hai to location block clear ya virtual tag default set karein
+      const finalLocation = mode === "online" ? (location || "Google Meet / Zoom Link will be shared") : location;
+
       await api.post(
         "/scheduleinterview",
         {
@@ -21,20 +33,36 @@ function ScheduleInterviewModal({ show, onClose, applicationId, fetchApplication
           date,
           time,
           mode,
-          location,
+          location: finalLocation,
         },
         {
           headers: { Authorization: `Bearer ${token}` },
         }
       );
 
-      alert("Interview scheduled successfully!");
-      navigate("/getcandidateinterviews"); // Redirect to interviews page
-      fetchApplications(); // Refresh applications
+      alert("Interview scheduled successfully! 🎉");
+      
+      // Sequence Fixed: Pehle parent updates aur close execute karein phir route change
+      if (typeof fetchApplications === "function") {
+        fetchApplications(); 
+      }
       onClose();
+      navigate("/getcandidateinterviews"); 
+      
     } catch (error) {
-      console.log(error);
-      alert("Failed to schedule interview.");
+      console.error("Scheduling Error:", error);
+      alert(error.response?.data?.message || "Failed to schedule interview. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Mode change handler to reset location input smoothly
+  const handleModeChange = (e) => {
+    const selectedMode = e.target.value;
+    setMode(selectedMode);
+    if (selectedMode === "online") {
+      setLocation(""); // Resets location state when switching to online
     }
   };
 
@@ -42,78 +70,125 @@ function ScheduleInterviewModal({ show, onClose, applicationId, fetchApplication
 
   return (
     <div className="modal-backdrop">
-      <div className="modal-dialog">
-        <div className="modal-content p-3">
-          <h5 className="mb-3">Schedule Interview</h5>
+      <div className="modal-dialog shadow-lg border-0">
+        <div className="modal-content p-4 border-0" style={{ borderRadius: "16px" }}>
+          <div className="d-flex justify-content-between align-items-center mb-3">
+            <h5 className="fw-bold mb-0 text-dark">📅 Schedule Interview</h5>
+            <button type="button" className="btn-close" onClick={onClose} aria-label="Close"></button>
+          </div>
+          
           <form onSubmit={handleSubmit}>
-            <div className="mb-2">
-              <label>Date:</label>
+            <div className="mb-3">
+              <label className="form-label small fw-bold text-secondary">Date</label>
               <input
                 type="date"
                 className="form-control"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
+                style={{ borderRadius: "8px" }}
               />
             </div>
-            <div className="mb-2">
-              <label>Time:</label>
+            
+            <div className="mb-3">
+              <label className="form-label small fw-bold text-secondary">Time</label>
               <input
                 type="time"
                 className="form-control"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
                 required
+                style={{ borderRadius: "8px" }}
               />
             </div>
-            <div className="mb-2">
-              <label>Mode:</label>
+            
+            <div className="mb-3">
+              <label className="form-label small fw-bold text-secondary">Mode</label>
               <select
-                className="form-control"
+                className="form-select"
                 value={mode}
-                onChange={(e) => setMode(e.target.value)}
+                onChange={handleModeChange}
+                style={{ borderRadius: "8px" }}
               >
-                <option value="online">Online</option>
-                <option value="offline">Offline</option>
+                <option value="online">Online (Virtual Platform)</option>
+                <option value="offline">Offline (In-Person Office)</option>
               </select>
             </div>
-            {mode === "offline" && (
-              <div className="mb-2">
-                <label>Location:</label>
+            
+            {mode === "offline" ? (
+              <div className="mb-3 animate-fade-in">
+                <label className="form-label small fw-bold text-secondary">Office Location Address</label>
                 <input
                   type="text"
                   className="form-control"
+                  placeholder="e.g., Suite 404, Building Alpha, Mumbai"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  required
+                  required={mode === "offline"}
+                  style={{ borderRadius: "8px" }}
+                />
+              </div>
+            ) : (
+              <div className="mb-3">
+                <label className="form-label small fw-bold text-secondary">Meeting Link / Instructions (Optional)</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="e.g., Jitsi/Zoom/Meet URL setup link"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  style={{ borderRadius: "8px" }}
                 />
               </div>
             )}
-            <div className="d-flex justify-content-end gap-2 mt-3">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
+            
+            <div className="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
+              <button 
+                type="button" 
+                className="btn btn-light fw-semibold px-4" 
+                onClick={onClose} 
+                disabled={isSubmitting}
+                style={{ borderRadius: "8px" }}
+              >
                 Cancel
               </button>
-              <button type="submit" className="btn btn-primary">
-                Schedule
+              <button 
+                type="submit" 
+                className="btn btn-primary fw-bold px-4" 
+                disabled={isSubmitting}
+                style={{ borderRadius: "8px", background: "#2563eb", border: "none" }}
+              >
+                {isSubmitting ? "Processing... ⏳" : "Schedule Now"}
               </button>
             </div>
           </form>
         </div>
       </div>
+      
       <style>{`
         .modal-backdrop {
           position: fixed;
           top: 0; left: 0; right: 0; bottom: 0;
-          background: rgba(0,0,0,0.5);
+          background: rgba(15, 23, 42, 0.6);
           display: flex;
           justify-content: center;
           align-items: center;
           z-index: 1050;
+          backdrop-filter: blur(4px);
         }
         .modal-dialog {
           background: white;
-          border-radius: 8px;
-          width: 400px;
+          border-radius: 16px;
+          width: 100%;
+          max-width: 440px;
+          margin: 1.75rem;
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(-5px); }
+          to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
     </div>

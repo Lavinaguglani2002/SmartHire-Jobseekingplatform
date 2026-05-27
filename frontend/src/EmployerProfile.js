@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Employer.css";
-import Navbar from "./Navbar";
+import "bootstrap/dist/css/bootstrap.min.css";
 import api from "./axios";
 
 const EmployerProfile = () => {
@@ -25,32 +25,32 @@ const EmployerProfile = () => {
   const token = localStorage.getItem("token");
 
   // ---------------- FETCH PROFILE ----------------
-const fetchProfile = async () => {
-  try {
-    const res = await api.get("/getemployerprofile", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+  const fetchProfile = async () => {
+    try {
+      const res = await api.get("/getemployerprofile", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-    if (res.data.profile) {
-      setForm((prev) => ({
-        ...res.data.profile,
-        name: prev.name,
-        companyName: prev.companyName,
-        contactNo: prev.contactNo,
-      }));
-      setIsEdit(true);
+      if (res.data.profile) {
+        setForm((prev) => ({
+          ...res.data.profile,
+          name: prev.name,
+          companyName: prev.companyName,
+          contactNo: prev.contactNo,
+        }));
+        setIsEdit(true);
+      }
+    } catch (err) {
+      console.log("No existing profile");
     }
-  } catch (err) {
-    console.log("No existing profile");
-  }
-};
+  };
+
   // ---------------- AUTH + INIT ----------------
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
 
-    // ✅ FIRST CHECK
     if (!token || !user) {
       alert("Please login first ❌");
       navigate("/login");
@@ -63,10 +63,8 @@ const fetchProfile = async () => {
       return;
     }
 
-    // ✅ SAFE USE
     setEmail(user.email);
 
-    // ✅ AUTO FILL (Signup data)
     setForm((prev) => ({
       ...prev,
       name: user.name || "",
@@ -96,7 +94,6 @@ const fetchProfile = async () => {
             Authorization: `Bearer ${token}`,
           },
         });
-
         alert("Profile Updated ✅");
       } else {
         await api.post("/createemployerprofile", form, {
@@ -104,7 +101,6 @@ const fetchProfile = async () => {
             Authorization: `Bearer ${token}`,
           },
         });
-
         alert("Profile Created ✅");
         navigate("/");
       }
@@ -114,51 +110,197 @@ const fetchProfile = async () => {
   };
 
   return (
-    <div>
-      <Navbar />
+    <div style={{ minHeight: "100vh", paddingBottom: "30px" }}>
 
-      <div className="container d-flex justify-content-center align-items-center min-vh-100">
+      {/* mt-3 se extra top gap bilkul organic tarike se khatam ho jayega */}
+      <div className="container d-flex justify-content-center align-items-center mt-3 px-3">
         <form
           onSubmit={handleSubmit}
-          className="bg-white p-4 shadow w-100"
-          style={{ maxWidth: "500px", borderRadius: "12px" }}
+          className="shadow-lg text-white"
+          style={{
+            width: "100%",
+            maxWidth: "520px", // Perfect clean narrow responsive width
+            borderRadius: "20px",
+            background: "rgba(255, 255, 255, 0.14)", // Translucent premium glass effect
+            border: "1px solid rgba(255, 255, 255, 0.2)",
+            backdropFilter: "blur(16px)",
+            WebkitBackdropFilter: "blur(16px)",
+            padding: "25px 30px",
+          }}
         >
-          <h2 className="text-center mb-3 text-black">
-            {isEdit ? "Update Employer Profile" : "Create Employer Profile"}
-          </h2>
+          <div className="text-center mb-3">
+            <h3 className="fw-bold text-white mb-1" style={{ fontSize: "26px", letterSpacing: "-0.5px" }}>
+              {isEdit ? "📝 Update Corporate Profile" : "🏢 Create Company Profile"}
+            </h3>
+            <p className="mb-0" style={{ color: "rgba(255, 255, 255, 0.75)", fontSize: "13.5px" }}>
+              Manage your corporate identity and account data
+            </p>
+          </div>
 
-          {/* EMAIL */}
-          <input className="form-control mb-2" value={email} disabled />
+          {/* Account Email (Disabled status style) */}
+          <div className="mb-2">
+            <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.65)", fontSize: "12.5px" }}>Registered Email</label>
+            <input 
+              className="form-control text-muted" 
+              value={email} 
+              disabled 
+              style={{
+                height: "42px",
+                borderRadius: "10px",
+                backgroundColor: "rgba(239, 241, 245, 0.85)",
+                fontSize: "14px",
+                fontWeight: "500"
+              }}
+            />
+          </div>
 
-          {/* READONLY (Signup data) */}
-          <input className="form-control mb-2" name="name" value={form.name} readOnly />
-          <input className="form-control mb-2" name="companyName" value={form.companyName} readOnly />
-          <input className="form-control mb-2" name="contactNo" value={form.contactNo} readOnly />
+          {/* Row for Name & Company Name to reduce form lamba structure */}
+          <div className="row g-2 mb-2">
+            <div className="col-6">
+              <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.65)", fontSize: "12.5px" }}>Representative Name</label>
+              <input 
+                className="form-control text-muted" 
+                name="name" 
+                value={form.name} 
+                readOnly 
+                style={{ height: "42px", borderRadius: "10px", backgroundColor: "rgba(239, 241, 245, 0.85)", fontSize: "14px" }}
+              />
+            </div>
+            <div className="col-6">
+              <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.65)", fontSize: "12.5px" }}>Company Name</label>
+              <input 
+                className="form-control text-muted" 
+                name="companyName" 
+                value={form.companyName} 
+                readOnly 
+                style={{ height: "42px", borderRadius: "10px", backgroundColor: "rgba(239, 241, 245, 0.85)", fontSize: "14px" }}
+              />
+            </div>
+          </div>
 
-          {/* EDITABLE FIELDS */}
-          <input className="form-control mb-2" name="location" value={form.location} onChange={handleChange} placeholder="Location" />
-          <input className="form-control mb-2" name="industry" value={form.industry} onChange={handleChange} placeholder="Industry" />
-          <input className="form-control mb-2" name="companySize" value={form.companySize} onChange={handleChange} placeholder="Company Size" />
-          <input className="form-control mb-2" name="website" value={form.website} onChange={handleChange} placeholder="Website" />
+          {/* Contact Field */}
+          <div className="mb-2">
+            <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.65)", fontSize: "12.5px" }}>Contact Number</label>
+            <input 
+              className="form-control text-muted" 
+              name="contactNo" 
+              value={form.contactNo} 
+              readOnly 
+              style={{ height: "42px", borderRadius: "10px", backgroundColor: "rgba(239, 241, 245, 0.85)", fontSize: "14px" }}
+            />
+          </div>
 
-          <textarea
-            className="form-control mb-2"
-            name="description"
-            value={form.description}
-            onChange={handleChange}
-            placeholder="Description"
-          />
+          <hr style={{ borderTop: "1px dashed rgba(255,255,255,0.25)", margin: "15px 0 10px" }} />
 
-          <input
-            className="form-control mb-3"
-            name="logo"
-            value={form.logo}
-            onChange={handleChange}
-            placeholder="Logo URL"
-          />
+          {/* Row for Location & Industry */}
+          <div className="row g-2 mb-2">
+            <div className="col-6">
+              <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "12.5px" }}>Headquarters</label>
+              <input 
+                className="form-control" 
+                name="location" 
+                value={form.location} 
+                onChange={handleChange} 
+                placeholder="e.g. Noida, IN" 
+                required
+                style={{ height: "42px", borderRadius: "10px", fontSize: "14px" }}
+              />
+            </div>
+            <div className="col-6">
+              <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "12.5px" }}>Domain / Industry</label>
+              <input 
+                className="form-control" 
+                name="industry" 
+                value={form.industry} 
+                onChange={handleChange} 
+                placeholder="e.g. IT, FinTech" 
+                required
+                style={{ height: "42px", borderRadius: "10px", fontSize: "14px" }}
+              />
+            </div>
+          </div>
 
-          <button className="btn btn-primary w-100">
-            {isEdit ? "Update Profile" : "Create Profile"}
+          {/* Row for Company Size & Website */}
+          <div className="row g-2 mb-2">
+            <div className="col-6">
+              <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "12.5px" }}>Team Size</label>
+              <input 
+                className="form-control" 
+                name="companySize" 
+                value={form.companySize} 
+                onChange={handleChange} 
+                placeholder="e.g. 50-200" 
+                required
+                style={{ height: "42px", borderRadius: "10px", fontSize: "14px" }}
+              />
+            </div>
+            <div className="col-6">
+              <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "12.5px" }}>Website Link</label>
+              <input 
+                className="form-control" 
+                name="website" 
+                value={form.website} 
+                onChange={handleChange} 
+                placeholder="https://..." 
+                required
+                style={{ height: "42px", borderRadius: "10px", fontSize: "14px" }}
+              />
+            </div>
+          </div>
+
+          {/* Description */}
+          <div className="mb-2">
+            <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "12.5px" }}>About Company</label>
+            <textarea
+              className="form-control"
+              name="description"
+              value={form.description}
+              onChange={handleChange}
+              placeholder="Brief description about your core corporate operations..."
+              rows="2"
+              required
+              style={{ borderRadius: "10px", fontSize: "14px", paddingTop: "8px" }}
+            />
+          </div>
+
+          {/* Logo URL */}
+          <div className="mb-4">
+            <label className="form-label small fw-bold mb-1" style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "12.5px" }}>Logo Web Address URL</label>
+            <input
+              className="form-control"
+              name="logo"
+              value={form.logo}
+              onChange={handleChange}
+              placeholder="https://example.com/logo.png"
+              required
+              style={{ height: "42px", borderRadius: "10px", fontSize: "14px" }}
+            />
+          </div>
+
+          {/* Action Green Deploy Button */}
+          <button 
+            className="btn w-100 fw-bold text-white d-flex align-items-center justify-content-center"
+            style={{
+              height: "46px",
+              borderRadius: "12px",
+              backgroundColor: "#22c55e",
+              border: "none",
+              fontSize: "15px",
+              transition: "all 0.2s ease-in-out",
+              boxShadow: "0 6px 16px rgba(34, 197, 94, 0.3)",
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.backgroundColor = "#16a34a";
+              e.currentTarget.style.transform = "translateY(-1.5px)";
+              e.currentTarget.style.boxShadow = "0 10px 20px rgba(34, 197, 94, 0.4)";
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.backgroundColor = "#22c55e";
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = "0 6px 16px rgba(34, 197, 94, 0.3)";
+            }}
+          >
+            {isEdit ? "💾 Update Profile Details" : "🚀 Confirm & Create Profile"}
           </button>
         </form>
       </div>

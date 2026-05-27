@@ -1,24 +1,267 @@
+// import React, { useEffect, useState, useCallback } from "react";
+// import { useNavigate } from "react-router-dom";
+// import "bootstrap/dist/css/bootstrap.min.css";
+// import api from "./axios";
 
+// const GetProfile = () => {
+//   const [profile, setProfile] = useState(null);
 
-import React, { useEffect, useState } from "react";
+//   const token = localStorage.getItem("token");
+//   const role = localStorage.getItem("role");
+//   const navigate = useNavigate();
+
+//   // Optimized Fetch Profile using useCallback to prevent state re-render loops
+//   const fetchProfile = useCallback(async () => {
+//     try {
+//       const url = role === "jobseeker" ? "/getprofile" : "/getemployerprofile";
+
+//       const res = await api.get(url, {
+//         headers: { Authorization: `Bearer ${token}` },
+//       });
+
+//       setProfile(res.data.profile);
+//     } catch (error) {
+//       console.log("Error fetching profile details:", error);
+//     }
+//   }, [role, token]);
+
+//   useEffect(() => {
+//     if (token) {
+//       fetchProfile();
+//     } else {
+//       navigate("/login");
+//     }
+//   }, [fetchProfile, token, navigate]);
+
+//   const handleUpdate = () => {
+//     navigate(role === "jobseeker" ? "/jobseeker-profile" : "/employer-profile");
+//   };
+
+//   const handleCreate = () => {
+//     navigate(role === "jobseeker" ? "/jobseeker-profile" : "/employer-profile");
+//   };
+
+//   if (!profile) {
+//     return (
+//       <div 
+//         className="d-flex justify-content-center align-items-center min-vh-100"
+//         style={{ background: "linear-gradient(135deg, #4f7cc3 0%, #3b5274 35%, #583d5c 65%)" }}
+//       >
+//         <div className="text-center text-white">
+//           <div className="spinner-border mb-3" role="status">
+//             <span className="visually-hidden">Loading...</span>
+//           </div>
+//           <h5 className="fw-semibold">Retrieving Secure Server Profile...</h5>
+//         </div>
+//       </div>
+//     );
+//   }
+
+//   return (
+//     <div 
+//       style={{ 
+//         minHeight: "100vh", 
+//         background: "linear-gradient(135deg, #4f7cc3 0%, #3b5274 35%, #583d5c 65%, #c084fc 85%, #f472b6 100%)",
+//         padding: "50px 0"
+//       }}
+//     >
+//       <div className="container py-4 d-flex justify-content-center">
+//         <div
+//           className="card border-0 shadow-lg p-4 w-100 text-dark"
+//           style={{ 
+//             maxWidth: "700px", 
+//             borderRadius: "24px",
+//             background: "rgba(255, 255, 255, 0.25)", 
+//             border: "1px solid rgba(255, 255, 255, 0.3)",
+//             backdropFilter: "blur(20px)"
+//           }}
+//         >
+//           {/* ==============================================
+//               TOP PANEL: AVATAR HEADER RADAR
+//              ============================================== */}
+//           <div className="text-center mb-4">
+//             <div className="position-relative d-inline-block">
+//               <img
+//                 src={profile.pic || "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"}
+//                 alt="Profile Avatar Dashboard"
+//                 className="rounded-circle img-thumbnail shadow"
+//                 style={{ width: "140px", height: "140px", objectFit: "cover", borderColor: "rgba(255,255,255,0.7)" }}
+//               />
+//               <span 
+//                 className="position-absolute bottom-0 end-0 badge rounded-pill bg-dark border border-white px-2 py-1"
+//                 style={{ fontSize: "11px", textTransform: "uppercase" }}
+//               >
+//                 {role}
+//               </span>
+//             </div>
+            
+//             <h2 className="mt-3 fw-extrabold mb-1" style={{ color: "#0f172a", letterSpacing: "-0.5px" }}>
+//               {profile.name || "Anonymous Professional"}
+//             </h2>
+//             <span className="badge bg-white text-dark px-3 py-2 rounded-pill shadow-sm fw-semibold mb-2">
+//               📧 {profile.email || "No Email Bound"}
+//             </span>
+//           </div>
+
+//           <hr style={{ borderColor: "rgba(0,0,0,0.15)" }} />
+
+//           {/* ==============================================
+//               CORE SYSTEM DATA DETAILS INFORMATION GRID
+//              ============================================== */}
+//           <div className="p-2" style={{ backgroundColor: "rgba(255,255,255,0.15)", borderRadius: "16px" }}>
+//             <div className="row g-3 px-2 py-3">
+              
+//               {/* Common Fields */}
+//               <div className="col-sm-6">
+//                 <span className="text-muted d-block small fw-bold uppercase">PHONE NUMBER</span>
+//                 <span className="fw-semibold text-dark" style={{ color: "#0f172a" }}>📞 {profile.contactNo || "Not Disclosed"}</span>
+//               </div>
+              
+//               <div className="col-sm-6">
+//                 <span className="text-muted d-block small fw-bold">CURRENT LOCATION</span>
+//                 <span className="fw-semibold text-dark" style={{ color: "#0f172a" }}>📍 {profile.location || "Not Disclosed"}</span>
+//               </div>
+
+//               {/* Dynamic Jobseeker Fields */}
+//               {role === "jobseeker" && (
+//                 <>
+//                   <div className="col-12 border-top pt-2 mt-3" style={{ borderColor: "rgba(0,0,0,0.05)" }}>
+//                     <span className="text-muted d-block small fw-bold">CORE TECHNICAL SKILLSETS</span>
+//                     <span className="fw-bold d-inline-block mt-1 bg-dark text-white px-2.5 py-1 rounded small" style={{ fontSize: "14px" }}>
+//                       🛠️ {profile.skills || "Add your skills to catch corporate recruiters"}
+//                     </span>
+//                   </div>
+
+//                   <div className="col-sm-6">
+//                     <span className="text-muted d-block small fw-bold">HIGHEST EDUCATION</span>
+//                     <span className="fw-semibold text-dark">🎓 {profile.education || "Not Added"}</span>
+//                   </div>
+
+//                   <div className="col-sm-6">
+//                     <span className="text-muted d-block small fw-bold">TOTAL EXPERIENCES</span>
+//                     <span className="fw-semibold text-dark">💼 {profile.experience || "Fresher Track"}</span>
+//                   </div>
+
+//                   <div className="col-12">
+//                     <span className="text-muted d-block small fw-bold">PROFESSIONAL BIO</span>
+//                     <div className="p-3 bg-white bg-opacity-50 mt-1" style={{ borderRadius: "12px", fontSize: "14px", fontStyle: "italic", color: "#334155" }}>
+//                       📝 {profile.about || "Write a captivating bio to stand out from candidates."}
+//                     </div>
+//                   </div>
+
+//                   {profile.resume && (
+//                     <div className="col-12 mt-2">
+//                       <a 
+//                         href={profile.resume} 
+//                         target="_blank" 
+//                         rel="noreferrer" 
+//                         className="btn btn-dark btn-sm shadow-sm w-100 fw-bold py-2"
+//                         style={{ borderRadius: "10px" }}
+//                       >
+//                         📄 View Synced Curriculum Vitae (Resume File)
+//                       </a>
+//                     </div>
+//                   )}
+//                 </>
+//               )}
+
+//               {/* Dynamic Employer Fields */}
+//               {role === "employer" && (
+//                 <>
+//                   <div className="col-12 border-top pt-2 mt-3" style={{ borderColor: "rgba(0,0,0,0.05)" }}>
+//                     <span className="text-muted d-block small fw-bold">REGISTERED ENTERPRISE NAME</span>
+//                     <span className="fw-extrabold text-dark h5 d-block mt-1">🏢 {profile.companyName || "Corporate Body"}</span>
+//                   </div>
+
+//                   <div className="col-sm-6">
+//                     <span className="text-muted d-block small fw-bold">OFFICIAL WEBSITE</span>
+//                     {profile.website ? (
+//                       <a href={profile.website} target="_blank" rel="noreferrer" className="fw-semibold text-primary d-block overflow-hidden text-nowrap text-truncate">
+//                         🌐 {profile.website}
+//                       </a>
+//                     ) : (
+//                       <span className="text-muted">Not added</span>
+//                     )}
+//                   </div>
+
+//                   <div className="col-sm-6">
+//                     <span className="text-muted d-block small fw-bold">INDUSTRY DOMAIN</span>
+//                     <span className="fw-semibold text-dark">🏭 {profile.industry || "Not added"}</span>
+//                   </div>
+
+//                   <div className="col-12">
+//                     <span className="text-muted d-block small fw-bold">COMPANY SCALE SIZE</span>
+//                     <span className="badge bg-secondary mt-1 px-2.5 py-1.5">👥 {profile.companySize || "Not declared"} Employees</span>
+//                   </div>
+
+//                   <div className="col-12">
+//                     <span className="text-muted d-block small fw-bold">ORGANIZATION DESCRIPTION</span>
+//                     <div className="p-3 bg-white bg-opacity-50 mt-1" style={{ borderRadius: "12px", fontSize: "14px", color: "#334155" }}>
+//                       📄 {profile.description || "Corporate summary not customized yet."}
+//                     </div>
+//                   </div>
+//                 </>
+//               )}
+
+//             </div>
+//           </div>
+
+//           {/* ==============================================
+//               CONTROLLER TERMINAL: ACTION OPERATION PACKS
+//              ============================================== */}
+//           <div className="row g-2 mt-4">
+//             <div className="col-md-6">
+//               <button 
+//                 className="btn btn-primary w-100 fw-bold py-2.5 shadow-sm" 
+//                 onClick={handleUpdate}
+//                 style={{ borderRadius: "12px", background: "#2563eb", border: "none" }}
+//               >
+//                 ✏️ Modify Current Profile
+//               </button>
+//             </div>
+//             <div className="col-md-6">
+//               <button 
+//                 className="btn btn-outline-dark w-100 fw-bold py-2.5 bg-white bg-opacity-25" 
+//                 onClick={handleCreate}
+//                 style={{ borderRadius: "12px", border: "1px solid #0f172a", color: "#0f172a" }}
+//               >
+//                 ➕ Setup Alternate Node
+//               </button>
+//             </div>
+//           </div>
+
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default GetProfile;
+
+import React, { useState, useCallback, useEffect } from "react"; // Fixed: Added useEffect import
 import { useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
-import Navbar from "./Navbar";
 import api from "./axios";
 
 const GetProfile = () => {
   const [profile, setProfile] = useState(null);
-
-  const token = localStorage.getItem("token");
-  const role = localStorage.getItem("role");
   const navigate = useNavigate();
 
-  const fetchProfile = async () => {
+  const token = localStorage.getItem("token");
+  
+  // Safely parse role even if string values update dynamically
+  const userObj = JSON.parse(localStorage.getItem("user")) || {};
+  const role = localStorage.getItem("role") || userObj.role || "jobseeker";
+
+  // Fetch function explicit checking tokens
+  const fetchProfile = useCallback(async () => {
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+    
     try {
-      const url =
-        role === "jobseeker"
-          ? "/getprofile"
-          : "/getemployerprofile";
+      const url = role.toLowerCase() === "jobseeker" ? "/getprofile" : "/getemployerprofile";
 
       const res = await api.get(url, {
         headers: { Authorization: `Bearer ${token}` },
@@ -26,16 +269,29 @@ const GetProfile = () => {
 
       setProfile(res.data.profile);
     } catch (error) {
-      console.log(error);
+      console.error("Error fetching profile details:", error);
+      
+      // Fixed: If server returns 401 Unauthorized, clear broken/expired storage and redirect to login
+      if (error.response && error.response.status === 401) {
+        alert("Session expired. Please login again.");
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        localStorage.removeItem("role");
+        navigate("/login");
+      }
     }
-  };
+  }, [role, token, navigate]);
 
   useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
+    if (token) {
+      fetchProfile();
+    } else {
+      navigate("/login");
+    }
+  }, [fetchProfile, token, navigate]);
 
   const handleUpdate = () => {
-    navigate(role === "jobseeker" ? "/updateprofile" : "/updateemployer-profile");
+    navigate(role === "jobseeker" ? "/jobseeker-profile" : "/employer-profile");
   };
 
   const handleCreate = () => {
@@ -44,76 +300,190 @@ const GetProfile = () => {
 
   if (!profile) {
     return (
-      <div className="text-center mt-5">
-        <h5>Loading profile...</h5>
+      <div 
+        className="d-flex justify-content-center align-items-center min-vh-100"
+        style={{ background: "linear-gradient(135deg, #4f7cc3 0%, #3b5274 35%, #583d5c 65%)" }}
+      >
+        <div className="text-center text-white">
+          <div className="spinner-border mb-3" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <h5 className="fw-semibold">Retrieving Secure Server Profile...</h5>
+        </div>
       </div>
     );
   }
 
   return (
-    <div>
-      <Navbar />
-
-      <div className="bg-light min-vh-100">
-        <div className="container py-4 d-flex justify-content-center">
-          <div
-            className="card shadow-lg border-0 p-4 w-100"
-            style={{ maxWidth: "600px", borderRadius: "18px" }}
-          >
-            {/* HEADER */}
-            <div className="text-center">
+    <div 
+      style={{ 
+        minHeight: "100vh", 
+        background: "linear-gradient(135deg, #4f7cc3 0%, #3b5274 35%, #583d5c 65%, #c084fc 85%, #f472b6 100%)",
+        padding: "50px 0"
+      }}
+    >
+      <div className="container py-4 d-flex justify-content-center">
+        <div
+          className="card border-0 shadow-lg p-4 w-100 text-dark"
+          style={{ 
+            maxWidth: "700px", 
+            borderRadius: "24px",
+            background: "rgba(255, 255, 255, 0.25)", 
+            border: "1px solid rgba(255, 255, 255, 0.3)",
+            backdropFilter: "blur(20px)"
+          }}
+        >
+          {/* TOP PANEL */}
+          <div className="text-center mb-4">
+            <div className="position-relative d-inline-block">
               <img
-                src={
-                  profile.pic ||
-                  "https://cdn-icons-png.flaticon.com/512/149/149071.png"
-                }
-                alt="profile"
-                className="rounded-circle shadow"
-                width="100"
-                height="100"
+                src={profile.pic || "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"}
+                alt="Profile Avatar Dashboard"
+                className="rounded-circle img-thumbnail shadow"
+                style={{ width: "140px", height: "140px", objectFit: "cover", borderColor: "rgba(255,255,255,0.7)" }}
               />
-              <h3 className="mt-2 fw-bold">{profile.name}</h3>
-              <p className="text-muted">{profile.email}</p>
+              <span 
+                className="position-absolute bottom-0 end-0 badge rounded-pill bg-dark border border-white px-2 py-1"
+                style={{ fontSize: "11px", textTransform: "uppercase" }}
+              >
+                {role}
+              </span>
             </div>
+            
+            <h2 className="mt-3 fw-extrabold mb-1" style={{ color: "#0f172a", letterSpacing: "-0.5px" }}>
+              {profile.name || "Anonymous Professional"}
+            </h2>
+            <span className="badge bg-white text-dark px-3 py-2 rounded-pill shadow-sm fw-semibold mb-2">
+              📧 {profile.email || "No Email Bound"}
+            </span>
+          </div>
 
-            <hr />
+          <hr style={{ borderColor: "rgba(0,0,0,0.15)" }} />
 
-            {/* BASIC INFO */}
-            <p>📞 <b>Phone:</b> {profile.contactNo || "Not added"}</p>
-            <p>📍 <b>Location:</b> {profile.location || "Not added"}</p>
+          {/* GRID DETAILS */}
+          <div className="p-2" style={{ backgroundColor: "rgba(255,255,255,0.15)", borderRadius: "16px" }}>
+            <div className="row g-3 px-2 py-3">
+              
+              <div className="col-sm-6">
+                <span className="text-muted d-block small fw-bold">PHONE NUMBER</span>
+                <span className="fw-semibold text-dark" style={{ color: "#0f172a" }}>📞 {profile.contactNo || "Not Disclosed"}</span>
+              </div>
+              
+              <div className="col-sm-6">
+                <span className="text-muted d-block small fw-bold">CURRENT LOCATION</span>
+                <span className="fw-semibold text-dark" style={{ color: "#0f172a" }}>📍 {profile.location || "Not Disclosed"}</span>
+              </div>
 
-            {/* JOBSEEKER INFO */}
-            {role === "jobseeker" && (
-              <>
-                <p>🛠 <b>Skills:</b> {profile.skills || "Not added"}</p>
-                <p>🎓 <b>Education:</b> {profile.education || "Not added"}</p>
-                <p>💼 <b>Experience:</b> {profile.experience || "Fresher"}</p>
-                <p>📝 <b>About:</b> {profile.about || "Not added"}</p>
-              </>
-            )}
+              {/* Dynamic Jobseeker Fields */}
+              {role === "jobseeker" && (
+                <>
+                  <div className="col-12 border-top pt-2 mt-3" style={{ borderColor: "rgba(0,0,0,0.05)" }}>
+                    <span className="text-muted d-block small fw-bold">CORE TECHNICAL SKILLSETS</span>
+                    <span className="fw-bold d-inline-block mt-1 bg-dark text-white px-2.5 py-1 rounded small" style={{ fontSize: "14px" }}>
+                      🛠️ {profile.skills || "Add your skills to catch corporate recruiters"}
+                    </span>
+                  </div>
 
-            {/* EMPLOYER INFO */}
-            {role === "employer" && (
-              <>
-                <p>🏢 <b>Company:</b> {profile.companyName}</p>
-                <p>🌐 <b>Website:</b> {profile.website || "Not added"}</p>
-                <p>🏭 <b>Industry:</b> {profile.industry || "Not added"}</p>
-                <p>👥 <b>Company Size:</b> {profile.companySize || "Not added"}</p>
-                <p>📄 <b>Description:</b> {profile.description || "Not added"}</p>
-              </>
-            )}
+                  <div className="col-sm-6">
+                    <span className="text-muted d-block small fw-bold">HIGHEST EDUCATION</span>
+                    <span className="fw-semibold text-dark">🎓 {profile.education || "Not Added"}</span>
+                  </div>
 
-            {/* ROLE-BASED BUTTONS */}
-            <div className="d-grid gap-2 mt-3">
-              <button className="btn btn-primary btn-lg rounded-pill" onClick={handleUpdate}>
-                ✏️ Update Profile
+                  <div className="col-sm-6">
+                    <span className="text-muted d-block small fw-bold">TOTAL EXPERIENCES</span>
+                    <span className="fw-semibold text-dark">💼 {profile.experience || "Fresher Track"}</span>
+                  </div>
+
+                  <div className="col-12">
+                    <span className="text-muted d-block small fw-bold">PROFESSIONAL BIO</span>
+                    <div className="p-3 bg-white bg-opacity-50 mt-1" style={{ borderRadius: "12px", fontSize: "14px", fontStyle: "italic", color: "#334155" }}>
+                      📝 {profile.about || "Write a captivating bio to stand out from candidates."}
+                    </div>
+                  </div>
+
+                  {profile.resume ? (
+                    <div className="col-12 mt-3">
+                      <a 
+                        href={profile.resume} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="btn btn-dark w-100 fw-bold py-2.5"
+                        style={{ borderRadius: "12px", fontSize: "14px", letterSpacing: "0.2px" }}
+                      >
+                        📄 View Synced Resume Document File
+                      </a>
+                    </div>
+                  ) : (
+                    <div className="col-12 mt-2 text-center">
+                      <span className="text-danger small fw-bold">⚠️ No Resume Linked on Server Track.</span>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* Dynamic Employer Fields */}
+              {role === "employer" && (
+                <>
+                  <div className="col-12 border-top pt-2 mt-3" style={{ borderColor: "rgba(0,0,0,0.05)" }}>
+                    <span className="text-muted d-block small fw-bold">REGISTERED ENTERPRISE NAME</span>
+                    <span className="fw-extrabold text-dark h5 d-block mt-1">🏢 {profile.companyName || "Corporate Body"}</span>
+                  </div>
+
+                  <div className="col-sm-6">
+                    <span className="text-muted d-block small fw-bold">OFFICIAL WEBSITE</span>
+                    {profile.website ? (
+                      <a href={profile.website} target="_blank" rel="noreferrer" className="fw-semibold text-primary d-block overflow-hidden text-nowrap text-truncate">
+                        🌐 {profile.website}
+                      </a>
+                    ) : (
+                      <span className="text-muted">Not added</span>
+                    )}
+                  </div>
+
+                  <div className="col-sm-6">
+                    <span className="text-muted d-block small fw-bold">INDUSTRY DOMAIN</span>
+                    <span className="fw-semibold text-dark">🏭 {profile.industry || "Not added"}</span>
+                  </div>
+
+                  <div className="col-12">
+                    <span className="text-muted d-block small fw-bold">COMPANY SCALE SIZE</span>
+                    <span className="badge bg-secondary mt-1 px-2.5 py-1.5">👥 {profile.companySize || "Not declared"} Employees</span>
+                  </div>
+
+                  <div className="col-12">
+                    <span className="text-muted d-block small fw-bold">ORGANIZATION DESCRIPTION</span>
+                    <div className="p-3 bg-white bg-opacity-50 mt-1" style={{ borderRadius: "12px", fontSize: "14px", color: "#334155" }}>
+                      📄 {profile.description || "Corporate summary not customized yet."}
+                    </div>
+                  </div>
+                </>
+              )}
+
+            </div>
+          </div>
+
+          {/* ACTION BUTTONS */}
+          <div className="row g-2 mt-4">
+            <div className="col-md-6">
+              <button 
+                className="btn btn-primary w-100 fw-bold py-2.5 shadow-sm" 
+                onClick={handleUpdate}
+                style={{ borderRadius: "12px", background: "#2563eb", border: "none" }}
+              >
+                ✏️ Modify Current Profile
               </button>
-
-              <button className="btn btn-outline-success btn-lg rounded-pill" onClick={handleCreate}>
-                ➕ Create Profile
+            </div>
+            <div className="col-md-6">
+              <button 
+                className="btn btn-outline-dark w-100 fw-bold py-2.5 bg-white bg-opacity-25" 
+                onClick={handleCreate}
+                style={{ borderRadius: "12px", border: "1px solid #0f172a", color: "#0f172a" }}
+              >
+                ➕ Setup Alternate Node
               </button>
             </div>
           </div>
+
         </div>
       </div>
     </div>

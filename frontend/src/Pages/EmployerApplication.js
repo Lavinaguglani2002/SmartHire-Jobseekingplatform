@@ -1,6 +1,5 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import Navbar from "../Navbar";
 import api from "../axios";
 import ScheduleInterviewModal from "./Interview";
 function EmployerApplications() {
@@ -23,28 +22,25 @@ function EmployerApplications() {
   };
 
   // Fetch applications
-  useEffect(() => {
-    const fetchApps = async () => {
-      try {
-        const url = id 
-          ? `/employerapplications/${id}` 
-          : `/employerapplications`;
+useEffect(() => {
+  const fetchApps = async () => {
+    try {
+      const url = id
+        ? `/employerapplications/${id}`
+        : `/employerapplications`;
 
-        const res = await fetch(url, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+      const res = await api.get(url, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-        const data = await res.json();
-        setApps(data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
+      setApps(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-    fetchApps();
-  }, [id, token]);
-
-  // Update status
+  fetchApps();
+}, [id, token]);  // Update status
   const updateStatus = async (appId, status) => {
     try {
       await api.put(
@@ -61,7 +57,6 @@ function EmployerApplications() {
 
   return (
     <div>
-      <Navbar />
 
       <div className="container py-4">
         <h2 className="text-center mb-4">📄 Job Applications</h2>

@@ -1,7 +1,6 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate } from "react-router-dom";
-import Footer from "./Footer";
 
 const ContactUs = () => {
   const navigate = useNavigate();
@@ -18,15 +17,7 @@ const ContactUs = () => {
       <div className="container">
 
         {/* BACK BUTTON */}
-        <div className="text-center mb-3">
-          <button
-            className="btn btn-secondary"
-            onClick={() => navigate("/dashboard")}
-          >
-            Back to Dashboard 🏠
-          </button>
-        </div>
-
+        
         {/* HEADER */}
         <div className="text-center mb-4">
           <h2 className="fw-bold text-dark">Contact Us</h2>
@@ -128,7 +119,7 @@ const ContactUs = () => {
             >
               <h4 className="text-success">📍 Contact Info</h4>
               <p>Smart Hire</p>
-              <p>📧 support@smarthire.com</p>
+              <p>📧 support@amdox.in</p>
               <p>📞 +91 98765 43210</p>
             </div>
 
@@ -141,22 +132,22 @@ const ContactUs = () => {
               }}
             >
               <iframe
-                title="Google Map"
-                className="w-100"
-                height="400"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110335.77919811351!2d74.87628441344746!3d30.208744384410895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39173297173abbcd%3A0xa00033c0a58a5ac8!2sBathinda%2C%20Punjab!5e0!3m2!1sen!2sin!4v1776345399164!5m2!1sen!2sin"
-                style={{ border: 0 }}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+  title="Google Map"
+  className="w-100"
+  height="400"
+  style={{ border: 0 }}
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.916477092294!2d77.67157777387136!3d12.84867098745548!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xab4fd0c8225b3a3d%3A0x609760cef15c7dc0!2sAmdox%20Technologies!5e0!3m2!1sen!2sin!4v1779887569215!5m2!1sen!2sin"
+  loading="lazy"
+  allowFullScreen
+  referrerPolicy="no-referrer-when-downgrade"
+></iframe>
+
             </div>
 
           </div>
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 };

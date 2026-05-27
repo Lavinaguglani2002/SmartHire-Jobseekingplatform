@@ -19,10 +19,14 @@ import ContactUs from './Pages/Contact'
 import EmployerApplications from './Pages/EmployerApplication'
 import EmployerInterviews from './Pages/EmployerInterviews'
 import CandidateInterviews from './Pages/CandidateInterview'
+import Navbar from './Navbar'
+import Footer from './Pages/Footer'
 
 const App = () => {
   return (
+    
     <BrowserRouter>
+    <Navbar/>
 
       <Routes>
         <Route path="/" element={<LandingPage />} />
@@ -58,7 +62,7 @@ const App = () => {
  
 
       </Routes>
-
+<Footer/>
     </BrowserRouter>
   )
 }

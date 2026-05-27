@@ -1,11 +1,9 @@
 
 import React from "react";
-import Navbar from "./Navbar";
 
 const AboutUs = () => {
   return (
     <div>
-      <Navbar />
 
       <div style={{ background: "#0b1220", minHeight: "100vh", color: "#fff" }}>
         
