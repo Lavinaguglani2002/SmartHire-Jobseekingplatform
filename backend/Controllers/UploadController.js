@@ -12,6 +12,8 @@ const uploadResume = async (req, res) => {
       folder: "resumes",
       resource_type: "raw",
     });
+
+console.log("Cloudinary URL:", result.secure_url);    
             console.log("FILE abSELECTED:", file);
 
 
@@ -27,3 +29,5 @@ const uploadResume = async (req, res) => {
 };
 
 module.exports = { uploadResume };
+
+

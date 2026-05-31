@@ -183,19 +183,27 @@ const uploadResume = async (file) => {
       Resume uploaded ✅
     </p>
 
-    {/* 🔥 PREVIEW START */}
+    {/* 🔥 PREVIEW FIX */}
     <div className="mt-3">
       <p className="fw-bold" style={{ fontSize: "14px" }}>
         Resume Preview 👇
       </p>
 
-      <iframe
-        src={`https://docs.google.com/gview?url=${resumeUrl}&embedded=true`}
-        width="100%"
-        height="250px"
-        title="Resume Preview"
-        style={{ borderRadius: "8px" }}
-      ></iframe>
+      {(() => {
+        // Agar URL me .pdf end me nahi hai, toh dynamic append lagao bypass karne ke liye
+        const cleanedUrl = resumeUrl.endsWith(".pdf") ? resumeUrl : `${resumeUrl}.pdf`;
+        const googleDocsViewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(cleanedUrl)}&embedded=true`;
+        
+        return (
+          <iframe
+            src={googleDocsViewerUrl}
+            width="100%"
+            height="250px"
+            title="Resume Preview"
+            style={{ borderRadius: "8px", border: "1px solid #ddd" }}
+          ></iframe>
+        );
+      })()}
 
       <a
         href={resumeUrl}
@@ -207,7 +215,6 @@ const uploadResume = async (file) => {
         Open Full Resume
       </a>
     </div>
-    {/* 🔥 PREVIEW END */}
   </>
 )}
               </div>
