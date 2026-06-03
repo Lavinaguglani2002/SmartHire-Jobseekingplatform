@@ -227,6 +227,21 @@ const Login = () => {
             Sign up
           </span>
         </p>
+        <button 
+  type="button"
+  onClick={() => navigate("/forgot-password")} 
+  className="btn btn-link p-0 text-decoration-none fw-semibold tracking-wide shadow-none"
+  style={{ 
+    fontSize: "13px", 
+    color: "#dc3545", 
+    transition: "color 0.2s ease-in-out" 
+  }}
+  onMouseOver={(e) => e.target.style.color = "#a71d2a"} 
+  onMouseOut={(e) => e.target.style.color = "#dc3545"}
+>
+  Forgot Password?
+</button>
+
       </form>
     </div>
   );

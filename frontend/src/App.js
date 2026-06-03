@@ -21,6 +21,7 @@ import EmployerInterviews from './Pages/EmployerInterviews'
 import CandidateInterviews from './Pages/CandidateInterview'
 import Navbar from './Navbar'
 import Footer from './Pages/Footer'
+import ForgotPassword from './Pages/ForgotPassword'
 
 const App = () => {
   return (
@@ -59,6 +60,7 @@ const App = () => {
                 <Route path="/scheduleinterview" element={<ScheduleInterview/>}/>
 <Route path="/getemployerinterviews" element={<EmployerInterviews/>}/>
 <Route path="/getcandidateinterviews" element={<CandidateInterviews/>}/>
+<Route path="/forgot-password" element={<ForgotPassword/>}/>
  
 
       </Routes>

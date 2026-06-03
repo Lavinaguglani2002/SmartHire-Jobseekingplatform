@@ -15,12 +15,12 @@ const LandingPage = () => {
     <div
       className="container-fluid vh-100 d-flex justify-content-center align-items-center"
       style={{
-        backgroundColor: "#0b0f19", // Solid deep midnight background
+        backgroundColor: "#0b0f19",
         position: "relative",
         overflow: "hidden",
       }}
     >
-      {/* --- ATTRACTIVE BACKGROUND GLOWS --- */}
+      {/* --- BACKGROUND GLOWS --- */}
       <div 
         style={{
           position: "absolute", width: "500px", height: "500px", borderRadius: "50%",
@@ -36,13 +36,13 @@ const LandingPage = () => {
         }} 
       />
 
-      {/* --- FIXED SOLID DARK CARD --- */}
+      {/* --- CARD CONTAINER --- */}
       <div
         className="card p-5 text-center"
         style={{
           width: "420px",
           borderRadius: "28px",
-          backgroundColor: "#111827", // Explicit dark background (Fixes the white invisibility issue)
+          backgroundColor: "#111827", 
           border: "1px solid rgba(255, 255, 255, 0.08)",
           boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
           zIndex: 1
@@ -60,14 +60,9 @@ const LandingPage = () => {
           <span style={{ fontSize: "30px" }}>👋</span>
         </div>
 
-        {/* Heading - Crisp and Visible */}
         <h2 
           className="fw-extrabold mb-2" 
-          style={{ 
-            color: "#ffffff", 
-            letterSpacing: "-0.5px", 
-            fontSize: "30px",
-          }}
+          style={{ color: "#ffffff", letterSpacing: "-0.5px", fontSize: "30px" }}
         >
           Welcome
         </h2>
@@ -102,31 +97,32 @@ const LandingPage = () => {
             Job Seeker <span>→</span>
           </Link>
 
-          {/* Employer Button - Perfectly Contrastive Now */}
+          {/* Employer Button - Text color set to black */}
           <Link
             to="/employer-signup"
-            className="btn py-3 fw-bold"
-style={{
-  background: "rgba(255, 255, 255, 0.08)",
-  color: "#2563eb", // dark blue text
-  borderRadius: "14px",
-  border: "1px solid rgba(255, 255, 255, 0.18)",
-  fontSize: "16px",
-  transition: "all 0.2s ease-in-out",
-  backdropFilter: "blur(8px)",
-}}
-onMouseOver={(e) => {
-  e.currentTarget.style.background = "rgba(255, 255, 255, 0.15)";
-  e.currentTarget.style.borderColor = "#6366f1";
-  e.currentTarget.style.boxShadow = "0 8px 20px rgba(99,102,241,0.35)";
-  e.currentTarget.style.transform = "translateY(-2px)";
-}}
-onMouseOut={(e) => {
-  e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)";
-  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
-  e.currentTarget.style.boxShadow = "none";
-  e.currentTarget.style.transform = "translateY(0)";
-}}          >
+            className="btn py-3 fw-bold text-center"
+            style={{
+              background: "rgba(255, 255, 255, 0.08)",
+              color: "#000000", 
+              borderRadius: "14px",
+              border: "1px solid rgba(255, 255, 255, 0.18)",
+              fontSize: "16px",
+              transition: "all 0.2s ease-in-out",
+              backdropFilter: "blur(8px)",
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.background = "rgba(255, 255, 255, 0.15)";
+              e.currentTarget.style.borderColor = "#6366f1";
+              e.currentTarget.style.boxShadow = "0 8px 20px rgba(99,102,241,0.35)";
+              e.currentTarget.style.transform = "translateY(-2px)";
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.background = "rgba(255, 255, 255, 0.08)";
+              e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.18)";
+              e.currentTarget.style.boxShadow = "none";
+              e.currentTarget.style.transform = "translateY(0)";
+            }}
+          >
             Employer
           </Link>
         </div>

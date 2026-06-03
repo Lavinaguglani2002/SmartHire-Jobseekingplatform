@@ -1,4 +1,4 @@
-const {registerUser,loginUser} = require("../Controllers/Usercontroller");
+const {registerUser,loginUser,sendOtp,resetPasswordWithOtp} = require("../Controllers/Usercontroller");
 const {createProfile,updateProfile, getProfile}=require("../Controllers/Profilecontroller")
 const express=require('express');
 const authMiddleware = require("../authMiddleware");
@@ -11,6 +11,8 @@ const { uploadResume } = require("../Controllers/UploadController");
 const router=express.Router();
 router.post('/register',registerUser);
 router.post('/login',loginUser)
+router.post("/send-otp",sendOtp)
+router.post("/reset-otp-password",resetPasswordWithOtp)
 router.post("/createprofile",  createProfile);
 router.put("/updateprofile",authMiddleware,updateProfile);
 router.get("/getprofile",authMiddleware, getProfile);
@@ -26,7 +28,6 @@ router.post("/applyjob/:jobId",authMiddleware,applyJob)
 router.get("/myapplications",authMiddleware,getMyApplications)
 router.post("/addreview",authMiddleware,addReview)
 router.get("/getreviews/:email",authMiddleware,getReviews)
-// router.get("/employerapplications/:jobId", authMiddleware, getEmployerApplications);
  router.get("/employerapplications", authMiddleware, getEmployerApplications);
  // routes/applicationRoutes.js
 router.get("/employerapplications/:jobId", authMiddleware, getApplicationsByJob
@@ -42,6 +43,7 @@ router.put("/interview/accept/:id", authMiddleware, acceptInterview);
 router.put("/interview/reject/:id", authMiddleware, rejectInterview);
 
 router.post("/upload",authMiddleware,uploadResume)
+
 // Get my applications (Jobseeker)
 
 module.exports=router
